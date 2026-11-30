@@ -1,23 +1,42 @@
+
 #include <stdio.h>
-#include <string.h>
 
 int main(void)
 {
-    char str[100];
-    int len;
-    int i;
-    char temp;
+    char message[100];
+    char *begin;
+    char *finish;
+    char character;
 
-    scanf("%s", str);
-    len = strlen(str);
-
-    for (i = 0; i < len / 2; i++)
+    if (scanf("%99s", message) != 1)
     {
-        temp = str[i];
-        str[i] = str[len - 1 - i];
-        str[len - 1 - i] = temp;
+        return 0;
     }
 
-    printf("%s", str);
+    begin = message;
+    finish = message;
+
+    while (*finish != '\0')
+    {
+        finish++;
+    }
+
+    if (finish > begin)
+    {
+        finish--;
+    }
+
+    while (begin < finish)
+    {
+        character = *begin;
+        *begin = *finish;
+        *finish = character;
+
+        begin++;
+        finish--;
+    }
+
+    printf("%s", message);
+
     return 0;
 }
